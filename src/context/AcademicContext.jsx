@@ -16,6 +16,7 @@ export function AcademicProvider({ children }) {
 
   // KRS & Modals
   const [selectedCourseCodes, setSelectedCourseCodes] = useState(['IF2514502', 'IF2514501', 'IF2514503']);
+  const [selectedClassMap, setSelectedClassMap] = useState({});
   const [detailCourse, setDetailCourse] = useState(null);
   const [participantsCourse, setParticipantsCourse] = useState(null);
 
@@ -63,6 +64,10 @@ export function AcademicProvider({ children }) {
     );
   };
 
+  const setCourseClass = (code, classKey) => {
+    setSelectedClassMap((prev) => ({ ...prev, [code]: classKey }));
+  };
+
   const completeIpdCourse = (code) => {
     setIpdCompletedIds((prev) => (prev.includes(code) ? prev : [...prev, code]));
   };
@@ -93,6 +98,8 @@ export function AcademicProvider({ children }) {
     readyCount,
     selectedCourseCodes,
     toggleCourseSelection,
+    selectedClassMap,
+    setCourseClass,
     totalSelectedSks,
     detailCourse,
     setDetailCourse,
