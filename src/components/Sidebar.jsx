@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import {
   Award,
   BookOpen,
@@ -12,6 +13,7 @@ import {
   Megaphone,
   Star,
   User,
+  X,
 } from 'lucide-react';
 import { useAcademic } from '../context/AcademicContext';
 
@@ -45,25 +47,49 @@ const NAV_GROUPS = [
   },
 ];
 
-export function Sidebar() {
+export function Sidebar({ mobileOpen = false, onClose }) {
   const { activePage, navigate, setActivePage, isKrsUnlocked, readyCount, uktPaid, ipdCompletedIds, sikapPlanned } =
     useAcademic();
 
-  return (
-    <aside className="flex w-[264px] shrink-0 flex-col justify-between border-r border-[#E5E7EB] bg-white px-4 py-5">
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && onClose) onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen, onClose]);
+
+  const handleNav = (id) => {
+    navigate(id);
+    if (onClose) onClose();
+  };
+
+  const sidebarContent = (
+    <div className="flex h-full w-[264px] flex-col justify-between overflow-y-auto border-r border-[#E5E7EB] bg-white px-4 py-5">
       <div className="flex flex-col gap-3">
-        {/* Brand Header */}
-        <div className="flex items-center gap-3 px-1 pb-2">
-          <img src="/logo.png" alt="Logo ITK" className="h-10 w-10 object-contain" />
-          <div className="min-w-0">
-            <p className="font-heading text-base font-bold leading-tight text-[#111111]">Gerbang ITK</p>
-            <p className="text-[11px] font-medium text-[#6B7280]">Portal Akademik Terpadu</p>
+        <div className="flex items-center justify-between gap-2 px-1 pb-2">
+          <div className="flex items-center gap-3">
+            <img src="/logo.png" alt="Logo ITK" className="h-10 w-10 object-contain" />
+            <div className="min-w-0">
+              <p className="font-heading text-base font-bold leading-tight text-[#111111]">Gerbang ITK</p>
+              <p className="text-[11px] font-medium text-[#6B7280]">Portal Akademik Terpadu</p>
+            </div>
           </div>
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Tutup menu navigasi"
+              className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F3F4F6] text-[#4B5563] lg:hidden"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
         </div>
 
         <div className="h-px w-full bg-[#E5E7EB]" />
 
-        {/* Grouped Navigation */}
         <nav aria-label="Menu Utama" className="flex flex-col gap-3">
           {NAV_GROUPS.map((group) => (
             <div key={group.label} className="flex flex-col gap-1">
@@ -74,7 +100,7 @@ export function Sidebar() {
                   <button
                     key={id}
                     type="button"
-                    onClick={() => navigate(id)}
+                    onClick={() => handleNav(id)}
                     aria-current={isActive ? 'page' : undefined}
                     className={`flex min-h-[44px] w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-[13px] transition-colors ${
                       isActive
@@ -101,11 +127,10 @@ export function Sidebar() {
         </nav>
       </div>
 
-      {/* Bottom Widget & Logout */}
       <div className="mt-4 flex flex-col gap-2.5">
         <button
           type="button"
-          onClick={() => navigate('krs')}
+          onClick={() => handleNav('krs')}
           className="flex flex-col gap-2 rounded-xl bg-[#F9FAFB] p-3 text-left transition-colors hover:bg-[#F3F4F6]"
         >
           <div className="flex items-center justify-between">
@@ -137,13 +162,36 @@ export function Sidebar() {
 
         <button
           type="button"
-          onClick={() => setActivePage('login')}
+          onClick={() => {
+            setActivePage('login');
+            if (onClose) onClose();
+          }}
           className="flex min-h-[48px] w-full items-center gap-2.5 rounded-lg px-3 text-[13px] font-semibold text-[#D32F2F] transition-colors hover:bg-[#FEF2F2]"
         >
           <LogOut className="h-[17px] w-[17px]" />
           <span>Keluar dari Akun</span>
         </button>
       </div>
-    </aside>
+    </div>
+  );
+
+  return (
+    <>
+      <aside className="hidden shrink-0 lg:block">{sidebarContent}</aside>
+
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-50 flex bg-black/40 lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu Navigasi Mobile"
+          onClick={onClose}
+        >
+          <div className="h-full" onClick={(e) => e.stopPropagation()}>
+            {sidebarContent}
+          </div>
+        </div>
+      )}
+    </>
   );
 }
