@@ -1,25 +1,30 @@
+import { useState } from 'react';
 import { Award, BookOpen, CheckCircle2, Download, TrendingUp } from 'lucide-react';
 import { AppShell } from '../components/AppShell';
 import { StatusBadge } from '../components/StatusBadge';
 import { useAcademic } from '../context/AcademicContext';
-import { RECENT_RESULTS, STUDENT_PROFILE } from '../data/mockData';
+import { KHS_BY_SEMESTER, STUDENT_PROFILE } from '../data/mockData';
 
 export function KhsPage() {
   const { navigate } = useAcademic();
+  const [selectedSemId, setSelectedSemId] = useState(KHS_BY_SEMESTER[0].id);
+
+  const currentSem =
+    KHS_BY_SEMESTER.find((s) => s.id === selectedSemId) || KHS_BY_SEMESTER[0];
 
   const stats = [
-    { label: 'IPS Semester Ini', value: '3.82', sub: 'Target Prodi: 3.50', bg: 'bg-[#EFF6FF]', color: 'text-[#2563EB]', Icon: TrendingUp },
+    { label: 'IPS Semester Dipilih', value: currentSem.ips, sub: currentSem.label, bg: 'bg-[#EFF6FF]', color: 'text-[#2563EB]', Icon: TrendingUp },
     { label: 'IPK Kumulatif', value: STUDENT_PROFILE.ipk, sub: 'Sangat Memuaskan', bg: 'bg-[#ECFDF5]', color: 'text-[#008A2E]', Icon: Award },
-    { label: 'SKS Semester Ini', value: '21 SKS', sub: 'Maksimal: 24 SKS', bg: 'bg-[#EFF6FF]', color: 'text-[#2563EB]', Icon: BookOpen },
-    { label: 'Sisa SKS Lulus', value: '56 SKS', sub: 'Total Lulus: 88 SKS', bg: 'bg-[#FFFBEB]', color: 'text-[#B45309]', Icon: CheckCircle2 },
+    { label: 'SKS Semester Ini', value: `${currentSem.totalSks} SKS`, sub: `Maksimal: ${STUDENT_PROFILE.maxSks} SKS`, bg: 'bg-[#EFF6FF]', color: 'text-[#2563EB]', Icon: BookOpen },
+    { label: 'Total SKS Lulus', value: `${STUDENT_PROFILE.sksDone} SKS`, sub: 'Kurikulum 2025', bg: 'bg-[#FFFBEB]', color: 'text-[#B45309]', Icon: CheckCircle2 },
   ];
 
   return (
-    <AppShell breadcrumb="Beranda  /  Hasil Studi (KHS)" title="Kartu Hasil Studi (KHS)">
+    <AppShell breadcrumb="Laporan  /  Nilai  /  Data Nilai Per Semester" title="Data Nilai Per Semester (KHS)">
       <section className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="font-heading text-[19px] font-bold text-[#111111]">
-            KHS Semester Genap 2025/2026
+            {currentSem.label}
           </h2>
           <p className="text-[13px] text-[#6B7280]">
             {STUDENT_PROFILE.name} ({STUDENT_PROFILE.nim}) • {STUDENT_PROFILE.program} •{' '}
@@ -46,16 +51,37 @@ export function KhsPage() {
         </div>
       </section>
 
+      {/* Semester Switcher */}
+      <div className="flex flex-wrap gap-2">
+        {KHS_BY_SEMESTER.map((sem) => {
+          const active = sem.id === selectedSemId;
+          return (
+            <button
+              key={sem.id}
+              type="button"
+              onClick={() => setSelectedSemId(sem.id)}
+              className={`h-11 rounded-lg px-4 text-xs transition-colors ${
+                active
+                  ? 'bg-[#2563EB] font-semibold text-white'
+                  : 'bg-white font-medium text-[#4B5563] hover:bg-[#F3F4F6]'
+              }`}
+            >
+              {sem.label}
+            </button>
+          );
+        })}
+      </div>
+
       <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map(({ label, value, sub, bg, color, Icon }) => (
           <div key={label} className="flex items-center gap-3 rounded-xl bg-white p-4">
             <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] ${bg}`}>
               <Icon className={`h-[18px] w-[18px] ${color}`} />
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-[11px] text-[#6B7280]">{label}</p>
               <p className="font-heading text-[17px] font-bold text-[#111111]">{value}</p>
-              <p className={`text-[10px] font-medium ${color}`}>{sub}</p>
+              <p className={`truncate text-[10px] font-medium ${color}`}>{sub}</p>
             </div>
           </div>
         ))}
@@ -66,18 +92,18 @@ export function KhsPage() {
           <table className="w-full text-left">
             <thead>
               <tr className="rounded-lg bg-[#F9FAFB] text-[11px] font-semibold text-[#6B7280]">
-                <th className="px-3.5 py-2.5">Kode</th>
-                <th className="px-3.5 py-2.5">Nama Mata Kuliah</th>
+                <th className="px-3.5 py-2.5">Kode MK</th>
+                <th className="px-3.5 py-2.5">Mata Kuliah (Kurikulum 2025)</th>
                 <th className="px-3.5 py-2.5">SKS</th>
-                <th className="px-3.5 py-2.5">Nilai</th>
+                <th className="px-3.5 py-2.5">N. Huruf</th>
                 <th className="px-3.5 py-2.5">Bobot</th>
-                <th className="px-3.5 py-2.5">Mutu</th>
+                <th className="px-3.5 py-2.5">S*N</th>
                 <th className="px-3.5 py-2.5">Status</th>
                 <th className="px-3.5 py-2.5">Dosen Pengampu</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#F3F4F6] text-xs">
-              {RECENT_RESULTS.map((row) => (
+              {currentSem.courses.map((row) => (
                 <tr key={row.code}>
                   <td className="px-3.5 py-3 font-semibold text-[#111111]">{row.code}</td>
                   <td className="px-3.5 py-3 font-medium text-[#111111]">{row.name}</td>

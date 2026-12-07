@@ -54,7 +54,7 @@ export function MbkmStatusPage() {
             ['Mitra Pelaksana', mbkmForm.partner],
             ['Target Ekuivalensi SKS', '20 SKS Mata Kuliah Pilihan & Proyek Independen'],
             ['Dosen Pembimbing', mbkmForm.advisorName],
-            ['LoA & SPTJM', 'LoA_Resmi_Dicoding_Bhisma.pdf & SPTJM_ITK_Bhisma.pdf'],
+            ['LoA & SPTJM', 'LoA_Resmi_Dicoding_Raka.pdf & SPTJM_ITK_Raka.pdf'],
           ].map(([k, v]) => (
             <div key={k} className="flex flex-wrap justify-between gap-2 py-3">
               <span className="text-[#6B7280]">{k}</span>
