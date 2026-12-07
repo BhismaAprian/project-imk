@@ -1,21 +1,20 @@
 import { AppShell } from '../components/AppShell';
 import { StatusBadge } from '../components/StatusBadge';
 import { useAcademic } from '../context/AcademicContext';
-import { UKT_HISTORY } from '../data/mockData';
+import { STUDENT_PROFILE, UKT_HISTORY } from '../data/mockData';
 
 export function UktPaymentPage() {
   const { uktPaid, setUktPaid, navigate } = useAcademic();
 
   return (
-    <AppShell breadcrumb="Beranda  /  Pembayaran UKT & Tagihan" title="Pembayaran UKT & Tagihan">
-      {/* Top Status Card */}
+    <AppShell breadcrumb="Biaya Pendidikan  /  Tagihan & Histori UKT" title="Biaya Pendidikan (UKT)">
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-white px-6 py-5">
         <div>
           <h2 className="font-heading text-lg font-bold text-[#111111]">
             Tagihan UKT Semester Gasal 2026/2027
           </h2>
           <p className="mt-1 text-[13px] text-[#6B7280]">
-            Golongan IV • Nominal: Rp 5.500.000 • Prasyarat Wajib Pembukaan Formulir FRS/KRS
+            {STUDENT_PROFILE.uktGroup} • Nominal: {STUDENT_PROFILE.uktNominal} • Prasyarat Wajib Pembukaan Formulir Rencana Studi (FRS)
           </p>
         </div>
         <StatusBadge
@@ -24,7 +23,6 @@ export function UktPaymentPage() {
         />
       </section>
 
-      {/* Details & Next Step */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="flex flex-col gap-3 rounded-2xl bg-white p-6 lg:col-span-6">
           <h3 className="font-heading text-[15px] font-bold text-[#111111]">
@@ -33,12 +31,12 @@ export function UktPaymentPage() {
           <div className="flex flex-col divide-y divide-[#F3F4F6] text-xs">
             <div className="flex justify-between py-2.5">
               <span className="text-[#6B7280]">Nomor Virtual Account (BTN)</span>
-              <span className="font-semibold text-[#111111]">988112410180006</span>
+              <span className="font-semibold text-[#111111]">988112410990005</span>
             </div>
             <div className="flex justify-between py-2.5">
               <span className="text-[#6B7280]">Tanggal Pembayaran</span>
               <span className="font-semibold text-[#111111]">
-                {uktPaid ? '12 Agustus 2026, 09:42 WITA' : 'Belum dibayarkan'}
+                {uktPaid ? '08 Agustus 2026, 09:42 WITA' : 'Belum dibayarkan'}
               </span>
             </div>
             <div className="flex justify-between py-2.5">
@@ -47,7 +45,7 @@ export function UktPaymentPage() {
             </div>
             <div className="flex justify-between py-2.5">
               <span className="text-[#6B7280]">Total Tagihan</span>
-              <span className="font-semibold text-[#111111]">Rp 5.500.000</span>
+              <span className="font-semibold text-[#111111]">{STUDENT_PROFILE.uktNominal}</span>
             </div>
           </div>
         </div>

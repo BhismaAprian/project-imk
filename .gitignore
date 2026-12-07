@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+/Gerbang
+
+# Local SIAKAD reference dumps (may contain personal data)
+Gerbang/

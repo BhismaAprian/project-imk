@@ -7,20 +7,26 @@ export function AcademicProvider({ children }) {
   const [activePage, setActivePage] = useState('login');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Prasyarat KRS (Anti-Dependency Trap State)
   const [uktPaid, setUktPaid] = useState(true);
-  const [ipdCompletedIds, setIpdCompletedIds] = useState(['IF2201', 'IF2203']);
-  const [activeIpdCourse, setActiveIpdCourse] = useState(IPD_COURSES[3]);
+  const [ipdCompletedIds, setIpdCompletedIds] = useState(['IF2514401', 'IF2514402']);
+  const [activeIpdCourse, setActiveIpdCourse] = useState(IPD_COURSES[2]);
   const [sikapRealisasiSaved, setSikapRealisasiSaved] = useState(true);
   const [sikapPlanned, setSikapPlanned] = useState(false);
 
-  // KRS & Modals
-  const [selectedCourseCodes, setSelectedCourseCodes] = useState(['IF2514502', 'IF2514501', 'IF2514503']);
+  const [selectedCourseCodes, setSelectedCourseCodes] = useState([
+    'IF2514502',
+    'IF2514503',
+    'IF2514504',
+    'IF2514505',
+    'IF2514506',
+    'IF2515303',
+    'KU2513003',
+  ]);
   const [selectedClassMap, setSelectedClassMap] = useState({});
+  const [frsApproved, setFrsApproved] = useState(true);
   const [detailCourse, setDetailCourse] = useState(null);
   const [participantsCourse, setParticipantsCourse] = useState(null);
 
-  // MBKM Wizard State
   const [mbkmStep, setMbkmStep] = useState(1);
   const [mbkmSubmitted, setMbkmSubmitted] = useState(false);
   const [mbkmForm, setMbkmForm] = useState({
@@ -28,8 +34,8 @@ export function AcademicProvider({ children }) {
     partner: 'PT Dicoding Akademi Indonesia',
     category: 'Mandiri / Jalur Akademik (Target Ekuivalensi 20 SKS)',
     sameAsAdvisor: true,
-    advisorNip: '198503152010121003',
-    advisorName: 'Ir. Muhammad Ridwan, M.T.',
+    advisorNip: '199205142019031011',
+    advisorName: 'Rizal Kusuma Putra, M.T.',
   });
 
   const isIpdComplete = ipdCompletedIds.length === IPD_COURSES.length;
@@ -100,6 +106,8 @@ export function AcademicProvider({ children }) {
     toggleCourseSelection,
     selectedClassMap,
     setCourseClass,
+    frsApproved,
+    setFrsApproved,
     totalSelectedSks,
     detailCourse,
     setDetailCourse,

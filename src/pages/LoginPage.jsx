@@ -4,19 +4,19 @@ import { Modal } from '../components/Modal';
 import { useAcademic } from '../context/AcademicContext';
 
 const FEATURES = [
-  'Alur Prasyarat KRS Jelas (UKT, IPD/IPM, SIKAP)',
-  'Penyusunan Rencana Studi Cepat & Anti-Bentrok',
-  'Pemantauan Poin SIKAP & Transkrip Digital Resmi',
-  'Pendaftaran MBKM 3-Langkah Terhubung Dosen Wali',
+  'Alur Prasyarat FRS Jelas (UKT, IPD/IPM, SIKAP)',
+  'Penyusunan Formulir Rencana Studi Cepat & Anti-Bentrok',
+  'Pemantauan Poin SIKAP, Evaluasi Kelas & Transkrip Resmi',
+  'Pendaftaran & Konversi MBKM Terhubung Dosen Wali',
 ];
 
 export function LoginPage() {
   const { setActivePage } = useAcademic();
-  const [nim, setNim] = useState('11241018');
+  const [nim, setNim] = useState('11241099');
   const [password, setPassword] = useState('gerbangitk2026');
   const [showPassword, setShowPassword] = useState(false);
   const [forgotOpen, setForgotOpen] = useState(false);
-  const [resetEmail, setResetEmail] = useState('11241018@student.itk.ac.id');
+  const [resetEmail, setResetEmail] = useState('11241099@student.itk.ac.id');
   const [resetSent, setResetSent] = useState(false);
 
   const handleSubmit = (e) => {

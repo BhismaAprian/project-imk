@@ -104,7 +104,7 @@ export function SikapPage() {
               <div className="flex h-[88px] items-center justify-center gap-3 rounded-xl border border-dashed border-[#9CA3AF] bg-[#F9FAFB] px-4">
                 <Upload className="h-5 w-5 text-[#2563EB]" />
                 <span className="text-[13px] font-medium text-[#111111]">
-                  Sertifikat_Hackathon_Bhisma_2026.pdf (1.4 MB) • Terlampir
+                  Sertifikat_Hackathon_Raka_2026.pdf (1.4 MB) • Terlampir
                 </span>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
