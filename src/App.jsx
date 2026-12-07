@@ -2,6 +2,7 @@ import { AcademicProvider, useAcademic } from './context/AcademicContext';
 import { AnnouncementsPage } from './pages/AnnouncementsPage';
 import { CurriculumPage } from './pages/CurriculumPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { EvaluasiKelasPage } from './pages/EvaluasiKelasPage';
 import { IpdFormPage } from './pages/IpdFormPage';
 import { IpdListPage } from './pages/IpdListPage';
 import { KhsPage } from './pages/KhsPage';
@@ -11,8 +12,10 @@ import { LoginPage } from './pages/LoginPage';
 import { MbkmStatusPage } from './pages/MbkmStatusPage';
 import { MbkmWizardPage } from './pages/MbkmWizardPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { RankingPage } from './pages/RankingPage';
 import { SchedulePage } from './pages/SchedulePage';
 import { SikapPage } from './pages/SikapPage';
+import { StatusHistoryPage } from './pages/StatusHistoryPage';
 import { TranscriptPage } from './pages/TranscriptPage';
 import { UktPaymentPage } from './pages/UktPaymentPage';
 
@@ -42,6 +45,12 @@ function PageRouter() {
       return <CurriculumPage />;
     case 'jadwal':
       return <SchedulePage />;
+    case 'evaluasi':
+      return <EvaluasiKelasPage />;
+    case 'ranking':
+      return <RankingPage />;
+    case 'status-history':
+      return <StatusHistoryPage />;
     case 'mbkm':
       return <MbkmWizardPage />;
     case 'mbkm-status':
