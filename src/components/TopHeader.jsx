@@ -41,7 +41,7 @@ export function TopHeader({ breadcrumb, title, onOpenMenu }) {
               <Lock className="h-4 w-4 shrink-0" />
             )}
             <span className="whitespace-nowrap">
-              Kesiapan KRS: {readyCount}/3
+              Kesiapan FRS: {readyCount}/3
             </span>
           </button>
 

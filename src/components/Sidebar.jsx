@@ -1,13 +1,16 @@
 import { useEffect } from 'react';
 import {
   Award,
+  BarChart3,
   BookOpen,
   Briefcase,
   Calendar,
   ClipboardCheck,
   CreditCard,
+  FileCheck2,
   FileText,
   GitBranch,
+  History,
   Home,
   LogOut,
   Megaphone,
@@ -26,23 +29,31 @@ const NAV_GROUPS = [
     ],
   },
   {
-    label: 'AKADEMIK & STUDI',
+    label: 'PROSES & STUDI',
     items: [
-      { id: 'ukt', label: 'Pembayaran UKT', Icon: CreditCard },
-      { id: 'ipd-list', matchIds: ['ipd-list', 'ipd-form'], label: 'Angket IPD/IPM', Icon: ClipboardCheck },
-      { id: 'sikap', label: 'Kegiatan SIKAP', Icon: Star },
-      { id: 'krs', matchIds: ['krs', 'krs-locked'], label: 'Rencana Studi (KRS)', Icon: BookOpen },
+      { id: 'ukt', label: 'Biaya Pendidikan (UKT)', Icon: CreditCard },
+      { id: 'ipd-list', matchIds: ['ipd-list', 'ipd-form'], label: 'Kuesioner IPD/IPM', Icon: ClipboardCheck },
+      { id: 'sikap', label: 'Kegiatan SIKAP (SK2PM)', Icon: Star },
+      { id: 'krs', matchIds: ['krs', 'krs-locked'], label: 'Formulir Rencana Studi', Icon: BookOpen },
       { id: 'kurikulum', label: 'Kurikulum & Prasyarat', Icon: GitBranch },
       { id: 'jadwal', label: 'Jadwal Kuliah', Icon: Calendar },
-      { id: 'khs', label: 'Hasil Studi (KHS)', Icon: Award },
-      { id: 'transkrip', label: 'Transkrip Nilai', Icon: FileText },
     ],
   },
   {
-    label: 'KEMAHASISWAAN & AKUN',
+    label: 'LAPORAN & NILAI',
+    items: [
+      { id: 'evaluasi', label: 'Evaluasi Per Kelas', Icon: FileCheck2 },
+      { id: 'khs', label: 'Nilai Per Semester (KHS)', Icon: Award },
+      { id: 'transkrip', label: 'Transkrip Nilai', Icon: FileText },
+      { id: 'ranking', label: 'Ranking IPK & IPS', Icon: BarChart3 },
+      { id: 'status-history', label: 'Histori Status Angkatan', Icon: History },
+    ],
+  },
+  {
+    label: 'MBKM & DATA DIRI',
     items: [
       { id: 'mbkm', matchIds: ['mbkm', 'mbkm-status'], label: 'Program MBKM', Icon: Briefcase },
-      { id: 'profil', label: 'Profil Mahasiswa', Icon: User },
+      { id: 'profil', label: 'Biodata Mahasiswa', Icon: User },
     ],
   },
 ];
@@ -134,7 +145,7 @@ export function Sidebar({ mobileOpen = false, onClose }) {
           className="flex flex-col gap-2 rounded-xl bg-[#F9FAFB] p-3 text-left transition-colors hover:bg-[#F3F4F6]"
         >
           <div className="flex items-center justify-between">
-            <span className="font-heading text-xs font-semibold text-[#111111]">Kesiapan KRS</span>
+            <span className="font-heading text-xs font-semibold text-[#111111]">Kesiapan FRS</span>
             <span
               className={`text-[11px] font-bold ${
                 isKrsUnlocked ? 'text-[#008A2E]' : 'text-[#B45309]'
@@ -153,9 +164,9 @@ export function Sidebar({ mobileOpen = false, onClose }) {
           </div>
           <span className="text-[10px] font-medium text-[#6B7280]">
             {isKrsUnlocked
-              ? 'Semua prasyarat KRS terpenuhi'
+              ? 'Semua prasyarat FRS terpenuhi'
               : `${uktPaid ? 'UKT Lunas' : 'UKT Belum'} • IPD ${ipdCompletedIds.length}/4 • ${
-                  sikapPlanned ? 'SIKAP Siap' : 'SIKAP Belum'
+                  sikapPlanned ? 'SK2PM Siap' : 'SK2PM Belum'
                 }`}
           </span>
         </button>

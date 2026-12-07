@@ -46,7 +46,7 @@ export function DashboardPage() {
       target: 'sikap',
     },
     {
-      title: '4. Formulir FRS/KRS',
+      title: '4. Formulir Rencana Studi (FRS)',
       desc: isKrsUnlocked ? 'Akses Terbuka (Maks 24 SKS)' : 'Menunggu Tahap 1, 2 & 3',
       badge: isKrsUnlocked ? 'Terbuka' : 'Terkunci',
       variant: isKrsUnlocked ? 'info' : 'locked',
@@ -56,20 +56,20 @@ export function DashboardPage() {
   ];
 
   const metrics = [
-    { label: 'IPK Kumulatif', value: STUDENT_PROFILE.ipk, sub: 'Target: 3.75', bg: 'bg-[#EFF6FF]', color: 'text-[#2563EB]', Icon: TrendingUp },
+    { label: 'IPK Kumulatif', value: STUDENT_PROFILE.ipk, sub: `IPS: ${STUDENT_PROFILE.ips}`, bg: 'bg-[#EFF6FF]', color: 'text-[#2563EB]', Icon: TrendingUp },
     { label: 'SKS Tempuh', value: `${STUDENT_PROFILE.sksDone} SKS`, sub: `Maks Beban: ${STUDENT_PROFILE.maxSks} SKS`, bg: 'bg-[#ECFDF5]', color: 'text-[#008A2E]', Icon: BookOpen },
-    { label: 'Poin SIKAP', value: `${STUDENT_PROFILE.sikapPoints} / ${STUDENT_PROFILE.sikapTarget}`, sub: 'Memenuhi Syarat', bg: 'bg-[#EFF6FF]', color: 'text-[#2563EB]', Icon: Star },
-    { label: 'Peringkat Prodi', value: STUDENT_PROFILE.rank, sub: 'Top 8% Angkatan', bg: 'bg-[#FFFBEB]', color: 'text-[#B45309]', Icon: Award },
-    { label: 'Kehadiran', value: STUDENT_PROFILE.attendance, sub: 'Semester Berjalan', bg: 'bg-[#ECFDF5]', color: 'text-[#008A2E]', Icon: Calendar },
+    { label: 'Poin SK2PM', value: `${STUDENT_PROFILE.sikapPoints} / ${STUDENT_PROFILE.sikapTarget}`, sub: 'Memenuhi Syarat', bg: 'bg-[#EFF6FF]', color: 'text-[#2563EB]', Icon: Star },
+    { label: 'Peringkat IPK', value: STUDENT_PROFILE.rank, sub: 'Angkatan 2024', bg: 'bg-[#FFFBEB]', color: 'text-[#B45309]', Icon: Award },
+    { label: 'Skor IAET', value: String(STUDENT_PROFILE.iaetScore), sub: 'Terverifikasi', bg: 'bg-[#ECFDF5]', color: 'text-[#008A2E]', Icon: Calendar },
   ];
 
   const quickTiles = [
-    { label: 'KRS Online', sub: 'Pilih Jadwal Kuliah', bg: 'bg-[#EFF6FF]', color: 'text-[#2563EB]', Icon: BookOpen, target: 'krs' },
-    { label: 'Pembayaran UKT', sub: 'Status & Tagihan VA', bg: 'bg-[#ECFDF5]', color: 'text-[#008A2E]', Icon: CreditCard, target: 'ukt' },
-    { label: 'Form SIKAP', sub: 'Realisasi & Rencana', bg: 'bg-[#EFF6FF]', color: 'text-[#2563EB]', Icon: Star, target: 'sikap' },
-    { label: 'Angket IPD', sub: 'Evaluasi Dosen MK', bg: 'bg-[#FFFBEB]', color: 'text-[#B45309]', Icon: ClipboardCheck, target: 'ipd-list' },
-    { label: 'Program MBKM', sub: 'Magang & Konversi', bg: 'bg-[#EFF6FF]', color: 'text-[#2563EB]', Icon: Briefcase, target: 'mbkm' },
-    { label: 'Jadwal Kuliah', sub: 'Kalender Mingguan', bg: 'bg-[#ECFDF5]', color: 'text-[#008A2E]', Icon: Calendar, target: 'jadwal' },
+    { label: 'Formulir FRS', sub: 'Rencana Studi', bg: 'bg-[#EFF6FF]', color: 'text-[#2563EB]', Icon: BookOpen, target: 'krs' },
+    { label: 'Evaluasi Kelas', sub: 'Nilai & Komponen', bg: 'bg-[#ECFDF5]', color: 'text-[#008A2E]', Icon: Award, target: 'evaluasi' },
+    { label: 'Ranking IPK/IPS', sub: 'Peringkat Angkatan', bg: 'bg-[#FFFBEB]', color: 'text-[#B45309]', Icon: TrendingUp, target: 'ranking' },
+    { label: 'Angket IPD', sub: 'Evaluasi Dosen MK', bg: 'bg-[#EFF6FF]', color: 'text-[#2563EB]', Icon: ClipboardCheck, target: 'ipd-list' },
+    { label: 'Program MBKM', sub: 'Pendaftaran & Konversi', bg: 'bg-[#EFF6FF]', color: 'text-[#2563EB]', Icon: Briefcase, target: 'mbkm' },
+    { label: 'Jadwal Kuliah', sub: 'Grid Mingguan', bg: 'bg-[#ECFDF5]', color: 'text-[#008A2E]', Icon: Calendar, target: 'jadwal' },
   ];
 
   return (

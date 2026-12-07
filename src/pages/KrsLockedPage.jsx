@@ -48,22 +48,21 @@ export function KrsLockedPage() {
 
   return (
     <AppShell
-      breadcrumb="Beranda  /  Rencana Studi (KRS)  /  Cek Prasyarat"
-      title="Akses Formulir KRS Belum Terbuka"
+      breadcrumb="Proses  /  Formulir Rencana Studi (FRS)  /  Cek Prasyarat"
+      title="Akses Formulir Rencana Studi (FRS) Belum Terbuka"
     >
-      {/* Alert Banner */}
       <section className="flex items-center gap-4 rounded-2xl border border-[#FECACA] bg-[#FEF2F2] px-6 py-5">
         <Lock className="h-7 w-7 shrink-0 text-[#D32F2F]" />
         <div>
           <h2 className="font-heading text-lg font-bold text-[#991B1B]">
             {isKrsUnlocked
-              ? 'Seluruh Prasyarat KRS Telah Terpenuhi!'
-              : 'Formulir Pengisian KRS Masih Terkunci'}
+              ? 'Seluruh Prasyarat FRS Telah Terpenuhi!'
+              : 'Formulir Rencana Studi (FRS) Masih Terkunci'}
           </h2>
           <p className="mt-0.5 text-[13px] text-[#B91C1C]">
             {isKrsUnlocked
-              ? 'Anda sekarang dapat membuka Formulir Rencana Studi (KRS).'
-              : 'Selesaikan prasyarat yang tertunda di bawah ini agar Anda dapat memilih mata kuliah tanpa kendala.'}
+              ? 'Anda sekarang dapat membuka Formulir Rencana Studi (FRS).'
+              : 'Selesaikan prasyarat yang tertunda di bawah ini agar Anda dapat mengisi Formulir Rencana Studi tanpa kendala.'}
           </p>
         </div>
       </section>
